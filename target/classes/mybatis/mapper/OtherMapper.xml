@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cong.mapper.OtherMapper">
+
+    <select id="findAll" resultType="com.cong.pojo.Other">
+        SELECT *
+        FROM Other
+    </select>
+
+    <delete id="deleteById" parameterType="java.lang.Integer">
+        delete
+        from Other
+        where id =
+              #{id}
+    </delete>
+
+    <insert id="addOther" parameterType="com.cong.pojo.Other">
+        INSERT INTO Other(id, name, ting, money)
+        VALUES (#{id}, #{name}, #{ting}, #{money})
+    </insert>
+</mapper>

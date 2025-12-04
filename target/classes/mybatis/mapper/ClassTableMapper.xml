@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cong.mapper.ClassTableMapper">
+
+    <select id="findAll" resultType="com.cong.pojo.ClassTable">
+        SELECT *
+        FROM class_table ORDER BY class_id DESC
+    </select>
+
+    <delete id="deleteClassByClassId" parameterType="java.lang.Integer">
+        DELETE
+        FROM class_table
+        WHERE class_id = #{classId}
+    </delete>
+
+    <insert id="insertClass" parameterType="com.cong.pojo.ClassTable">
+        INSERT INTO class_table( class_name, class_begin, class_time, coach)
+        VALUES ( #{className}, #{classBegin}, #{classTime}, #{coach})
+    </insert>
+
+    <select id="selectByClassId" parameterType="java.lang.Integer" resultType="com.cong.pojo.ClassTable">
+        SELECT *
+        FROM class_table
+        WHERE class_id = #{classId}
+    </select>
+
+    <delete id="deleteOrderByClassId" parameterType="java.lang.Integer">
+        DELETE
+        FROM class_order
+        WHERE class_id = #{classId}
+    </delete>
+
+
+</mapper>
